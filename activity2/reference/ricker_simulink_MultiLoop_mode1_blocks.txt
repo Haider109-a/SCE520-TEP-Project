@@ -1,0 +1,462 @@
+[Clock] '' {}
+[Constant] '' {'Value': '1', 'SampleTime': 'inf'}
+[Demux] '' {'Outputs': '4'}
+[From] '' {}
+[Gain] '' {'Gain': '1', 'Multiplication': 'Element-wise(K.*u)', 'SampleTime': '-1'}
+[Goto] '' {}
+[Inport] '' {'SampleTime': '-1'}
+[Mux] '' {'Inputs': '4'}
+[Outport] '' {'Port': '1', 'SampleTime': '-1', 'InitialOutput': '[]'}
+[Product] '' {'Inputs': '2', 'Multiplication': 'Element-wise(.*)', 'SampleTime': '-1'}
+[RateLimiter] '' {'RisingSlewLimit': '1', 'FallingSlewLimit': '-1', 'InitialCondition': '0'}
+[Saturate] '' {'UpperLimit': '0.5', 'LowerLimit': '-0.5', 'ZeroCross': 'on', 'SampleTime': '-1'}
+[Scope] '' {'SampleTime': '0'}
+[Selector] '' {'Elements': '1', 'InputPortWidth': '-1'}
+[S-Function] '' {}
+[SubSystem] '' {}
+[Sum] '' {'Inputs': '++', 'SampleTime': '-1'}
+[ToWorkspace] '' {'VariableName': 'simulink_output', 'SampleTime': '0'}
+[UnitDelay] '' {'X0': '0', 'SampleTime': '1'}
+[ZeroOrderHold] '' {'SampleTime': '1'}
+  [Scope] '$ per hr' {'Ports': '[1]', 'SampleTime': 'Ts_save'}
+  [Clock] 'Clock' {}
+  [Constant] 'Disturbances' {'Value': '[ 0 0 0 0 0 0 0 1 zeros(1,12)]'}
+  [SubSystem] 'HourlyCost' {'Ports': '[2,'}
+      [Inport] 'xmeas' {'Port': '1'}
+      [Inport] 'xmv' {'Port': '2'}
+      [Gain] 'Gain' {'Gain': '[0.0318, 0.0536]', 'Multiplication': 'Matrix(K*u)'}
+      [Gain] 'Gain1' {'Gain': '0.44791'}
+      [Gain] 'Gain2' {'Gain': '[2.209 6.177 22.06 14.56 17.89 30.44 22.94]', 'Multiplication': 'Matrix(K*u)'}
+      [Gain] 'Gain3' {'Gain': '[0.2206 0.1456 0.1789]', 'Multiplication': 'Matrix(K*u)'}
+      [Gain] 'Gain4' {'Gain': '4.541'}
+      [Product] 'Product' {'Ports': '[2,'}
+      [Product] 'Product1' {'Ports': '[2,'}
+      [Selector] 'Selector' {'Ports': '[1,', 'Elements': '8', 'InputPortWidth': '12'}
+      [Selector] 'Selector1' {'Ports': '[1,', 'Elements': '[19 20] ', 'InputPortWidth': '41'}
+      [Selector] 'Selector2' {'Ports': '[1,', 'Elements': '[10] ', 'InputPortWidth': '41'}
+      [Selector] 'Selector3' {'Ports': '[1,', 'Elements': '[29, 31:36] ', 'InputPortWidth': '41'}
+      [Selector] 'Selector4' {'Ports': '[1,', 'Elements': '[37:39] ', 'InputPortWidth': '41'}
+      [Sum] 'Sum' {'Ports': '[3,', 'Inputs': '+++'}
+      [Outport] '$ per hr' {}
+      LINE xmv:1 -> Selector:1
+      LINE xmeas:1 -> Selector1:1, Selector2:1, Selector3:1, Selector4:1
+      LINE Selector1:1 -> Gain:1
+      LINE Selector2:1 -> Gain1:1
+      LINE Selector3:1 -> Gain2:1
+      LINE Selector4:1 -> Gain3:1
+      LINE Selector:1 -> Gain4:1
+      LINE Gain3:1 -> Product:1
+      LINE Gain4:1 -> Product:2
+      LINE Sum:1 -> $ per hr:1
+      LINE Product:1 -> Sum:3
+      LINE Gain:1 -> Sum:1
+      LINE Product1:1 -> Sum:2
+      LINE Gain1:1 -> Product1:1
+      LINE Gain2:1 -> Product1:2
+  [SubSystem] 'Production Loop Monitor' {'Ports': '[]'}
+      [From] 'From1' {'GotoTag': 'Prodsp'}
+      [From] 'From27' {'GotoTag': 'xmeas17'}
+      [Mux] 'Mux2' {'Ports': '[2,', 'Inputs': '2'}
+      [Scope] 'Production' {'Ports': '[1]', 'SampleTime': 'Ts_save'}
+      LINE Mux2:1 -> Production:1
+      LINE From27:1 -> Mux2:2
+      LINE From1:1 -> Mux2:1
+  [SubSystem] 'Quality Loop Monitor' {'Ports': '[]'}
+      [From] 'From1' {'GotoTag': 'PctGsp'}
+      [From] 'From27' {'GotoTag': 'xmeas40'}
+      [Mux] 'Mux2' {'Ports': '[2,', 'Inputs': '2'}
+      [Scope] 'Quality' {'Ports': '[1]', 'SampleTime': 'Ts_save'}
+      LINE From1:1 -> Mux2:1
+      LINE From27:1 -> Mux2:2
+      LINE Mux2:1 -> Quality:1
+  [SubSystem] 'TE Plant' {'Ports': '[13,'}
+      [Inport] 'Production Setpoint' {'Port': '1'}
+      [Inport] 'Strip Level Setpoint' {'Port': '2'}
+      [Inport] 'Sep Level Setpoint' {'Port': '3'}
+      [Inport] 'Reactor Level Setpoint' {'Port': '4'}
+      [Inport] 'Reactor Press Setpoint' {'Port': '5'}
+      [Inport] 'Mole % G Setpoint' {'Port': '6'}
+      [Inport] 'yA Setpoint' {'Port': '7'}
+      [Inport] 'yAC Setpoint' {'Port': '8'}
+      [Inport] 'Reactor Temp Setpoint' {'Port': '9'}
+      [Inport] 'Recycle Valve Position' {'Port': '10'}
+      [Inport] 'Steam Valve Position' {'Port': '11'}
+      [Inport] 'Agitator Setting' {'Port': '12'}
+      [Inport] 'Disturbances' {'Port': '13'}
+      [Reference] '%G in product' {'Ports': '[2,', 'SourceBlock': 'TElib/Discrete PI', 'Kc': '-0.4', 'Ti': '100/60', 'Ts': 'Ts_base', 'x0': 'Eadj_0', 'Hi': 'inf', 'Lo': '-inf'}
+      [SubSystem] 'A & C measurements' {'Ports': '[2,'}
+          [Inport] 'xmeas23' {'Port': '1'}
+          [Inport] 'xmeas25' {'Port': '2'}
+          [Gain] 'Gain1' {'Gain': '100'}
+          [Product] 'Product1' {'Ports': '[2,', 'Inputs': '*/'}
+          [Sum] 'Sum1' {'Ports': '[2,', 'Inputs': '++|'}
+          [Outport] 'yA' {}
+          [Outport] 'yAC' {'Port': '2'}
+          LINE Sum1:1 -> yAC:1, Product1:2
+          LINE xmeas23:1 -> Sum1:1, Gain1:1
+          LINE xmeas25:1 -> Sum1:2
+          LINE Gain1:1 -> Product1:1
+          LINE Product1:1 -> yA:1
+      [SubSystem] 'A feed rate' {'Ports': '[2,'}
+          [Inport] 'Ratio' {'Port': '1'}
+          [Inport] 'Measured Flow' {'Port': '2'}
+          [Reference] 'Discrete PI' {'Ports': '[2,', 'SourceBlock': 'TElib/Discrete PI', 'Kc': '0.01', 'Ti': '0.001/60', 'Ts': 'Ts_base', 'x0': 'xmv3_0', 'Hi': '100', 'Lo': '0'}
+          [From] 'From12' {'GotoTag': 'Fp'}
+          [Product] 'Product' {'Ports': '[2,'}
+          [Outport] 'Valve %' {}
+          LINE Discrete PI:1 -> Valve %:1
+          LINE Ratio:1 -> Product:1
+          LINE From12:1 -> Product:2
+          LINE Measured Flow:1 -> Discrete PI:2
+          LINE Product:1 -> Discrete PI:1
+      [SubSystem] 'C feed rate' {'Ports': '[2,'}
+          [Inport] 'Ratio' {'Port': '1'}
+          [Inport] 'Measured Flow' {'Port': '2'}
+          [Reference] 'Discrete PI' {'Ports': '[2,', 'SourceBlock': 'TElib/Discrete PI', 'Kc': '0.003', 'Ti': '0.001/60', 'Ts': 'Ts_base', 'x0': 'xmv4_0', 'Hi': '100', 'Lo': '0'}
+          [From] 'From12' {'GotoTag': 'Fp'}
+          [Product] 'Product' {'Ports': '[2,'}
+          [Outport] 'Valve %' {}
+          LINE Product:1 -> Discrete PI:1
+          LINE Measured Flow:1 -> Discrete PI:2
+          LINE From12:1 -> Product:2
+          LINE Ratio:1 -> Product:1
+          LINE Discrete PI:1 -> Valve %:1
+      [SubSystem] 'D feed rate' {'Ports': '[2,'}
+          [Inport] 'Ratio' {'Port': '1'}
+          [Inport] 'Measured Flow' {'Port': '2'}
+          [Reference] 'Discrete PI' {'Ports': '[2,', 'SourceBlock': 'TElib/Discrete PI', 'Kc': '1.6e-6', 'Ti': '0.001/60', 'Ts': 'Ts_base', 'x0': 'xmv1_0', 'Hi': '100', 'Lo': '0'}
+          [From] 'From12' {'GotoTag': 'Fp'}
+          [Product] 'Product' {'Ports': '[2,'}
+          [Outport] 'Valve %' {}
+          LINE Product:1 -> Discrete PI:1
+          LINE Measured Flow:1 -> Discrete PI:2
+          LINE From12:1 -> Product:2
+          LINE Ratio:1 -> Product:1
+          LINE Discrete PI:1 -> Valve %:1
+      [Demux] 'Demux' {'Ports': '[1,', 'Outputs': '16'}
+      [SubSystem] 'E feed rate' {'Ports': '[2,'}
+          [Inport] 'Ratio' {'Port': '1'}
+          [Inport] 'Measured Flow' {'Port': '2'}
+          [Reference] 'Discrete PI' {'Ports': '[2,', 'SourceBlock': 'TElib/Discrete PI', 'Kc': '1.8e-6', 'Ti': '0.001/60', 'Ts': 'Ts_base', 'x0': 'xmv2_0', 'Hi': '100', 'Lo': '0'}
+          [From] 'From12' {'GotoTag': 'Fp'}
+          [Product] 'Product' {'Ports': '[2,'}
+          [Outport] 'Valve %' {}
+          LINE Product:1 -> Discrete PI:1
+          LINE Measured Flow:1 -> Discrete PI:2
+          LINE From12:1 -> Product:2
+          LINE Ratio:1 -> Product:1
+          LINE Discrete PI:1 -> Valve %:1
+      [SubSystem] 'Feedforward' {'Ports': '[2,'}
+          [Inport] 'Mole % G SP' {'Port': '1'}
+          [Inport] 'Eadj' {'Port': '2'}
+          [From] 'From' {'GotoTag': 'Fp'}
+          [Gain] 'Gain' {'Gain': '46'}
+          [Gain] 'Gain1' {'Gain': '32'}
+          [Reference] 'P2' {'Ports': '[1,', 'SourceBlock': 'simulink/Math\\nOperations/Polynomial', 'coefs': '[1.5192e-003  5.9446e-001  2.7690e-001]'}
+          [Reference] 'P3' {'Ports': '[1,', 'SourceBlock': 'simulink/Math\\nOperations/Polynomial', 'coefs': '[-1.1377e-003 -8.0893e-001  9.1060e+001]'}
+          [Product] 'Product' {'Ports': '[2,', 'Inputs': '*/'}
+          [Product] 'Product1' {'Ports': '[2,', 'Inputs': '*/'}
+          [Sum] 'Sum' {'Ports': '[2,', 'Inputs': '|+-'}
+          [Sum] 'Sum1' {'Ports': '[2,', 'Inputs': '++|'}
+          [Outport] 'r2' {}
+          [Outport] 'r3' {'Port': '2'}
+          LINE Mole % G SP:1 -> P2:1, P3:1
+          LINE Sum:1 -> r2:1
+          LINE P2:1 -> Sum:1
+          LINE Sum1:1 -> r3:1
+          LINE P3:1 -> Sum1:2
+          LINE Product:1 -> Sum1:1
+          LINE From:1 -> Product:2, Product1:2
+          LINE Gain:1 -> Product:1
+          LINE Eadj:1 -> Gain:1, Gain1:1
+          LINE Product1:1 -> Sum:2
+          LINE Gain1:1 -> Product1:1
+      [From] 'From' {'GotoTag': 'xmv1'}
+      [From] 'From1' {'GotoTag': 'xmv2'}
+      [From] 'From10' {'GotoTag': 'xmv11'}
+      [From] 'From11' {'GotoTag': 'r2'}
+      [From] 'From12' {'GotoTag': 'xmeas1'}
+      [From] 'From13' {'GotoTag': 'xmeas2'}
+      [From] 'From14' {'GotoTag': 'xmeas3'}
+      [From] 'From15' {'GotoTag': 'xmeas4'}
+      [From] 'From16' {'GotoTag': 'xmeas10'}
+      [From] 'From17' {'GotoTag': 'xmeas14'}
+      [From] 'From18' {'GotoTag': 'xmeas17'}
+      [From] 'From19' {'GotoTag': 'xmeas17'}
+      [From] 'From2' {'GotoTag': 'xmv3'}
+      [From] 'From20' {'GotoTag': 'xmeas15'}
+      [From] 'From21' {'GotoTag': 'r7'}
+      [From] 'From22' {'GotoTag': 'xmeas12'}
+      [From] 'From23' {'GotoTag': 'r6'}
+      [From] 'From24' {'GotoTag': 'xmeas8'}
+      [From] 'From25' {'GotoTag': 'xmeas7'}
+      [From] 'From26' {'GotoTag': 'r5'}
+      [From] 'From27' {'GotoTag': 'xmeas40'}
+      [From] 'From28' {'GotoTag': 'yA'}
+      [From] 'From29' {'GotoTag': 'yAC'}
+      [From] 'From3' {'GotoTag': 'xmv4'}
+      [From] 'From30' {'GotoTag': 'r1'}
+      [From] 'From31' {'GotoTag': 'xmeas9'}
+      [From] 'From32' {'GotoTag': 'xmeas11'}
+      [From] 'From33' {'GotoTag': 'SepTempSP'}
+      [From] 'From34' {'GotoTag': 'r3'}
+      [From] 'From35' {'GotoTag': 'PctGsp'}
+      [From] 'From36' {'GotoTag': 'Eadj'}
+      [From] 'From37' {'GotoTag': 'xmeas23'}
+      [From] 'From38' {'GotoTag': 'xmeas25'}
+      [From] 'From39' {'GotoTag': 'r4'}
+      [From] 'From40' {'GotoTag': 'Loop14'}
+      [From] 'From41' {'GotoTag': 'Loop15'}
+      [From] 'From5' {'GotoTag': 'xmv6'}
+      [From] 'From6' {'GotoTag': 'xmv7'}
+      [From] 'From7' {'GotoTag': 'xmv8'}
+      [From] 'From9' {'GotoTag': 'xmv10'}
+      [Gain] 'Gain' {'Gain': '100/22.89'}
+      [Goto] 'Goto' {'GotoTag': 'xmv3'}
+      [Goto] 'Goto1' {'GotoTag': 'xmv1'}
+      [Goto] 'Goto10' {'GotoTag': 'SepTempSP'}
+      [Goto] 'Goto11' {'GotoTag': 'r5'}
+      [Goto] 'Goto12' {'GotoTag': 'Eadj'}
+      [Goto] 'Goto13' {'GotoTag': 'Loop14'}
+      [Goto] 'Goto14' {'GotoTag': 'Loop15'}
+      [Goto] 'Goto15' {'GotoTag': 'xmv10'}
+      [Goto] 'Goto16' {'GotoTag': 'xmv11'}
+      [Goto] 'Goto17' {'GotoTag': 'PctGsp'}
+      [Goto] 'Goto18' {'GotoTag': 'r2'}
+      [Goto] 'Goto19' {'GotoTag': 'r3'}
+      [Goto] 'Goto2' {'GotoTag': 'xmv2'}
+      [Goto] 'Goto20' {'GotoTag': 'yA'}
+      [Goto] 'Goto21' {'GotoTag': 'yAC'}
+      [Goto] 'Goto22' {'GotoTag': 'xmeas1'}
+      [Goto] 'Goto23' {'GotoTag': 'xmeas2'}
+      [Goto] 'Goto24' {'GotoTag': 'xmeas3'}
+      [Goto] 'Goto25' {'GotoTag': 'xmeas4'}
+      [Goto] 'Goto26' {'GotoTag': 'xmeas7'}
+      [Goto] 'Goto27' {'GotoTag': 'xmeas8'}
+      [Goto] 'Goto28' {'GotoTag': 'xmeas9'}
+      [Goto] 'Goto29' {'GotoTag': 'xmeas10'}
+      [Goto] 'Goto3' {'GotoTag': 'xmv4'}
+      [Goto] 'Goto30' {'GotoTag': 'xmeas11'}
+      [Goto] 'Goto31' {'GotoTag': 'xmeas12'}
+      [Goto] 'Goto32' {'GotoTag': 'xmeas14'}
+      [Goto] 'Goto33' {'GotoTag': 'xmeas15'}
+      [Goto] 'Goto34' {'GotoTag': 'xmeas17'}
+      [Goto] 'Goto35' {'GotoTag': 'xmeas23'}
+      [Goto] 'Goto36' {'GotoTag': 'xmeas25'}
+      [Goto] 'Goto37' {'GotoTag': 'xmeas40'}
+      [Goto] 'Goto38' {'GotoTag': 'r1'}
+      [Goto] 'Goto39' {'GotoTag': 'r4'}
+      [Goto] 'Goto4' {'GotoTag': 'xmv6'}
+      [Goto] 'Goto40' {'GotoTag': 'Prodsp'}
+      [Goto] 'Goto5' {'GotoTag': 'xmv7'}
+      [Goto] 'Goto6' {'GotoTag': 'xmv8'}
+      [Goto] 'Goto7' {'GotoTag': 'Fp'}
+      [Goto] 'Goto8' {'GotoTag': 'r7'}
+      [Goto] 'Goto9' {'GotoTag': 'r6'}
+      [Mux] 'Mux' {'Ports': '[2,', 'Inputs': '2'}
+      [Mux] 'Mux1' {'Ports': '[12,', 'Inputs': '12'}
+      [Scope] 'Pressure' {'Ports': '[1]', 'SampleTime': 'Ts_save'}
+      [Reference] 'Production rate' {'Ports': '[2,', 'SourceBlock': 'TElib/Discrete PI', 'Kc': '3.2', 'Ti': '120/60', 'Ts': 'Ts_base', 'x0': '0', 'Hi': '30', 'Lo': '-30'}
+      [SubSystem] 'Purge rate' {'Ports': '[2,'}
+          [Inport] 'Ratio' {'Port': '1'}
+          [Inport] 'Measured Flow' {'Port': '2'}
+          [Reference] 'Discrete PI' {'Ports': '[2,', 'SourceBlock': 'TElib/Discrete PI', 'Kc': '0.01', 'Ti': '0.001/60', 'Ts': 'Ts_base', 'x0': 'xmv6_0', 'Hi': '100', 'Lo': '0'}
+          [From] 'From12' {'GotoTag': 'Fp'}
+          [Product] 'Product' {'Ports': '[2,'}
+          [Outport] 'Valve %' {}
+          LINE Discrete PI:1 -> Valve %:1
+          LINE Ratio:1 -> Product:1
+          LINE From12:1 -> Product:2
+          LINE Measured Flow:1 -> Discrete PI:2
+          LINE Product:1 -> Discrete PI:1
+      [RateLimiter] 'Rate Limiter' {'RisingSlewLimit': '0.3*22.95/24', 'FallingSlewLimit': '-0.3*22.95/24'}
+      [RateLimiter] 'Rate Limiter1' {'RisingSlewLimit': '50/24', 'FallingSlewLimit': '-50/24'}
+      [SubSystem] 'Ratio trimming' {'Ports': '[2,'}
+          [Inport] 'Loop 14' {'Port': '1'}
+          [Inport] 'Loop 15' {'Port': '2'}
+          [Sum] 'Sum1' {'Ports': '[3,', 'Inputs': '-++'}
+          [Sum] 'Sum2' {'Ports': '[2,', 'Inputs': '++|'}
+          [UnitDelay] 'Unit Delay' {'X0': 'r1_0', 'SampleTime': '0.1'}
+          [UnitDelay] 'Unit Delay1' {'X0': 'r4_0', 'SampleTime': '0.1'}
+          [Outport] 'r1' {}
+          [Outport] 'r4' {'Port': '2'}
+          LINE Loop 15:1 -> Sum1:2
+          LINE Unit Delay:1 -> Sum2:1
+          LINE Unit Delay1:1 -> Sum1:3
+          LINE Sum2:1 -> Unit Delay:1, r1:1
+          LINE Loop 14:1 -> Sum2:2, Sum1:1
+          LINE Sum1:1 -> Unit Delay1:1, r4:1
+      [Reference] 'Reactor level' {'Ports': '[2,', 'SourceBlock': 'TElib/Discrete PI', 'Kc': '0.8', 'Ti': '60/60', 'Ts': 'Ts_base', 'x0': 'SP17_0', 'Hi': '120', 'Lo': '0'}
+      [Reference] 'Reactor pressure' {'Ports': '[2,', 'SourceBlock': 'TElib/Discrete PI', 'Kc': '-1e-4', 'Ti': '20/60', 'Ts': 'Ts_base', 'x0': 'r5_0', 'Hi': '100', 'Lo': '0'}
+      [Reference] 'Reactor temperature' {'Ports': '[2,', 'SourceBlock': 'TElib/Discrete PI', 'Kc': '-8', 'Ti': '7.5/60', 'Ts': 'Ts_base', 'x0': 'xmv10_0', 'Hi': '100', 'Lo': '0'}
+      [Selector] 'Selector' {'Ports': '[1,', 'Elements': '[1:4, 7:12, 14, 15, 17, 23, 25, 40]', 'InputPortWidth': '41'}
+      [SubSystem] 'Separator flow rate' {'Ports': '[2,'}
+          [Inport] 'Ratio' {'Port': '1'}
+          [Inport] 'Measured Flow' {'Port': '2'}
+          [Reference] 'Discrete PI' {'Ports': '[2,', 'SourceBlock': 'TElib/Discrete PI', 'Kc': '4e-4', 'Ti': '0.001/60', 'Ts': 'Ts_base', 'x0': 'xmv7_0', 'Hi': '100', 'Lo': '0'}
+          [From] 'From12' {'GotoTag': 'Fp'}
+          [Product] 'Product' {'Ports': '[2,'}
+          [Outport] 'Valve %' {}
+          LINE Product:1 -> Discrete PI:1
+          LINE Measured Flow:1 -> Discrete PI:2
+          LINE From12:1 -> Product:2
+          LINE Ratio:1 -> Product:1
+          LINE Discrete PI:1 -> Valve %:1
+      [Reference] 'Separator level' {'Ports': '[2,', 'SourceBlock': 'TElib/Discrete PI', 'Kc': '-1e-3', 'Ti': '200/60', 'Ts': 'Ts_base', 'x0': 'r6_0', 'Hi': '100', 'Lo': '0'}
+      [Reference] 'Separator temperature' {'Ports': '[2,', 'SourceBlock': 'TElib/Discrete PI', 'Kc': '-4', 'Ti': '15/60', 'Ts': 'Ts_base', 'x0': 'xmv11_0', 'Hi': '100', 'Lo': '0'}
+      [SubSystem] 'Stripper flow rate' {'Ports': '[2,'}
+          [Inport] 'Ratio' {'Port': '1'}
+          [Inport] 'Measured Flow' {'Port': '2'}
+          [Reference] 'Discrete PI' {'Ports': '[2,', 'SourceBlock': 'TElib/Discrete PI', 'Kc': '4e-4', 'Ti': '0.001/60', 'Ts': 'Ts_base', 'x0': 'xmv8_0', 'Hi': '100', 'Lo': '0'}
+          [From] 'From12' {'GotoTag': 'Fp'}
+          [Product] 'Product' {'Ports': '[2,'}
+          [Outport] 'Valve %' {}
+          LINE Discrete PI:1 -> Valve %:1
+          LINE Ratio:1 -> Product:1
+          LINE From12:1 -> Product:2
+          LINE Measured Flow:1 -> Discrete PI:2
+          LINE Product:1 -> Discrete PI:1
+      [Reference] 'Stripper level' {'Ports': '[2,', 'SourceBlock': 'TElib/Discrete PI', 'Kc': '-2e-4', 'Ti': '200/60', 'Ts': 'Ts_base', 'x0': 'r7_0', 'Hi': '100', 'Lo': '0'}
+      [Sum] 'Sum' {'Ports': '[2,', 'Inputs': '++|'}
+      [S-Function] 'TE Code' {'Ports': '[1,'}
+      [Scope] 'Temperature' {'Ports': '[1]', 'SampleTime': 'Ts_save'}
+      [Reference] 'yA control' {'Ports': '[2,', 'SourceBlock': 'TElib/Discrete PI/Vel PI', 'Kc': '2e-4', 'Ti': '1', 'Ts': '0.1'}
+      [Reference] 'yAC control' {'Ports': '[2,', 'SourceBlock': 'TElib/Discrete PI/Vel PI', 'Kc': '3e-4', 'Ti': '2', 'Ts': '0.1'}
+      [Outport] 'xmeas' {}
+      [Outport] 'xmv' {'Port': '2'}
+      [Outport] 'idv' {'Port': '3'}
+      LINE Mux:1 -> TE Code:1
+      LINE Disturbances:1 -> Mux:2, idv:1
+      LINE TE Code:1 -> xmeas:1, Selector:1
+      LINE From:1 -> Mux1:1
+      LINE From1:1 -> Mux1:2
+      LINE From2:1 -> Mux1:3
+      LINE From3:1 -> Mux1:4
+      LINE Recycle Valve Position:1 -> Mux1:5
+      LINE From5:1 -> Mux1:6
+      LINE From6:1 -> Mux1:7
+      LINE From7:1 -> Mux1:8
+      LINE Steam Valve Position:1 -> Mux1:9
+      LINE From9:1 -> Mux1:10
+      LINE From10:1 -> Mux1:11
+      LINE Agitator Setting:1 -> Mux1:12
+      LINE A feed rate:1 -> Goto:1
+      LINE From12:1 -> A feed rate:2
+      LINE D feed rate:1 -> Goto1:1
+      LINE From13:1 -> D feed rate:2
+      LINE E feed rate:1 -> Goto2:1
+      LINE From14:1 -> E feed rate:2
+      LINE C feed rate:1 -> Goto3:1
+      LINE From15:1 -> C feed rate:2
+      LINE Purge rate:1 -> Goto4:1
+      LINE From16:1 -> Purge rate:2
+      LINE Separator flow rate:1 -> Goto5:1
+      LINE From17:1 -> Separator flow rate:2
+      LINE Stripper flow rate:1 -> Goto6:1
+      LINE From18:1 -> Stripper flow rate:2
+      LINE From19:1 -> Production rate:2
+      LINE From20:1 -> Stripper level:2
+      LINE Strip Level Setpoint:1 -> Stripper level:1
+      LINE Stripper level:1 -> Goto8:1
+      LINE From21:1 -> Stripper flow rate:1
+      LINE From22:1 -> Separator level:2
+      LINE Sep Level Setpoint:1 -> Separator level:1
+      LINE Separator level:1 -> Goto9:1
+      LINE From23:1 -> Separator flow rate:1
+      LINE From24:1 -> Reactor level:2
+      LINE Reactor Level Setpoint:1 -> Reactor level:1
+      LINE Reactor level:1 -> Goto10:1
+      LINE From25:1 -> Reactor pressure:2
+      LINE Reactor Press Setpoint:1 -> Reactor pressure:1
+      LINE Reactor pressure:1 -> Goto11:1
+      LINE From26:1 -> Purge rate:1
+      LINE From27:1 -> %G in product:2
+      LINE %G in product:1 -> Goto12:1
+      LINE From28:1 -> yA control:2
+      LINE yA Setpoint:1 -> yA control:1
+      LINE yA control:1 -> Goto13:1
+      LINE From29:1 -> yAC control:2
+      LINE yAC Setpoint:1 -> yAC control:1
+      LINE yAC control:1 -> Goto14:1
+      LINE From30:1 -> A feed rate:1
+      LINE From31:1 -> Reactor temperature:2
+      LINE Reactor Temp Setpoint:1 -> Reactor temperature:1
+      LINE Reactor temperature:1 -> Goto15:1
+      LINE From32:1 -> Separator temperature:2
+      LINE From33:1 -> Separator temperature:1
+      LINE Separator temperature:1 -> Goto16:1
+      LINE From11:1 -> D feed rate:1
+      LINE From34:1 -> E feed rate:1
+      LINE From35:1 -> Feedforward:1
+      LINE From36:1 -> Feedforward:2
+      LINE Feedforward:1 -> Goto18:1
+      LINE Feedforward:2 -> Goto19:1
+      LINE From37:1 -> A & C measurements:1
+      LINE From38:1 -> A & C measurements:2
+      LINE A & C measurements:1 -> Goto20:1
+      LINE A & C measurements:2 -> Goto21:1
+      LINE Mux1:1 -> Mux:1, xmv:1
+      LINE Selector:1 -> Demux:1
+      LINE Demux:1 -> Goto22:1
+      LINE Demux:2 -> Goto23:1
+      LINE Demux:3 -> Goto24:1
+      LINE Demux:4 -> Goto25:1
+      LINE Demux:5 -> Goto26:1, Pressure:1
+      LINE Demux:6 -> Goto27:1
+      LINE Demux:7 -> Goto28:1, Temperature:1
+      LINE Demux:8 -> Goto29:1
+      LINE Demux:9 -> Goto30:1
+      LINE Demux:10 -> Goto31:1
+      LINE Demux:11 -> Goto32:1
+      LINE Demux:12 -> Goto33:1
+      LINE Demux:13 -> Goto34:1
+      LINE Demux:14 -> Goto35:1
+      LINE Demux:15 -> Goto36:1
+      LINE Demux:16 -> Goto37:1
+      LINE From39:1 -> C feed rate:1
+      LINE From40:1 -> Ratio trimming:1
+      LINE From41:1 -> Ratio trimming:2
+      LINE Ratio trimming:1 -> Goto38:1
+      LINE Ratio trimming:2 -> Goto39:1
+      LINE Production Setpoint:1 -> Rate Limiter:1
+      LINE Rate Limiter:1 -> Production rate:1, Goto40:1, Gain:1
+      LINE Mole % G Setpoint:1 -> Rate Limiter1:1
+      LINE Rate Limiter1:1 -> %G in product:1, Goto17:1
+      LINE Production rate:1 -> Sum:2
+      LINE Sum:1 -> Goto7:1
+      LINE Gain:1 -> Sum:1
+  [ToWorkspace] 'To Workspace' {'VariableName': 'simout', 'SampleTime': 'Ts_save'}
+  [ToWorkspace] 'To Workspace1' {'VariableName': 'xmv', 'SampleTime': 'Ts_save'}
+  [ToWorkspace] 'To Workspace2' {'VariableName': 'idv', 'SampleTime': 'Ts_save'}
+  [ToWorkspace] 'To Workspace3' {'VariableName': 'tout', 'SampleTime': 'Ts_save'}
+  [ToWorkspace] 'To Workspace4' {'VariableName': 'OpCost', 'SampleTime': 'Ts_save'}
+  [Constant] 'xmv1' {'Value': '50'}
+  [Constant] 'xmv10' {'Value': '0'}
+  [Constant] 'xmv11' {'Value': '100'}
+  [Constant] 'xmv12' {'Value': '53.8'}
+  [Constant] 'xmv2' {'Value': '50'}
+  [Constant] 'xmv3' {'Value': '65'}
+  [Constant] 'xmv4' {'Value': '2800'}
+  [Constant] 'xmv5' {'Value': '22.89'}
+  [Constant] 'xmv6' {'Value': '100*32.2/(32.2+18.8)'}
+  [Constant] 'xmv7' {'Value': '32.2+18.8'}
+  [Constant] 'xmv8' {'Value': '122.9'}
+  [Constant] 'xmv9' {'Value': '0'}
+  LINE TE Plant:1 -> To Workspace:1, HourlyCost:1
+  LINE xmv1:1 -> TE Plant:2
+  LINE xmv2:1 -> TE Plant:3
+  LINE xmv3:1 -> TE Plant:4
+  LINE xmv4:1 -> TE Plant:5
+  LINE xmv8:1 -> TE Plant:9
+  LINE xmv6:1 -> TE Plant:7
+  LINE xmv7:1 -> TE Plant:8
+  LINE TE Plant:2 -> To Workspace1:1, HourlyCost:2
+  LINE TE Plant:3 -> To Workspace2:1
+  LINE Clock:1 -> To Workspace3:1
+  LINE HourlyCost:1 -> $ per hr:1, To Workspace4:1
+  LINE xmv9:1 -> TE Plant:10
+  LINE xmv10:1 -> TE Plant:11
+  LINE xmv11:1 -> TE Plant:12
+  LINE Disturbances:1 -> TE Plant:13
+  LINE xmv12:1 -> TE Plant:6
+  LINE xmv5:1 -> TE Plant:1

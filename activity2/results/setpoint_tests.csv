@@ -1,0 +1,4 @@
+test,rep,variable,new_setpoint,settling_h,tolerance,prod_within5_pct,G_maxdev,P_max,P_min,Lr_range,cost_start,cost_last10h,cost_peak,shutdown
+SP_mix_50G-40G,1,mol% G,43.87,13.3,1,100,4.181,2714,2696,73.2-77.0,169,207.1,345.6,False
+SP_pressure-60kPa,1,"reactor pressure, kPa",2645,2.15,10,100,1.329,2705,2624,72.1-76.8,169,188.7,331.4,False
+SP_production-15pct,1,"production, m3/h",19.51,11.7,0.459,100,1.621,2710,2700,72.5-76.3,169,135.9,170.2,False

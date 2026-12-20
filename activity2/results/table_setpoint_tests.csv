@@ -1,0 +1,4 @@
+test,new_setpoint,tolerance,settling_h_mean,settling_h_min,settling_h_max,prod_within5_pct,G_maxdev,P_max,P_min,cost_start,cost_peak,cost_last10h,shutdowns
+SP_mix_50G-40G,43.87,1,13.3,13.3,13.3,100,4.181,2714,2696,169,345.6,207.1,0
+SP_pressure-60kPa,2645,10,2.15,2.15,2.15,100,1.329,2705,2624,169,331.4,188.7,0
+SP_production-15pct,19.51,0.459,11.7,11.7,11.7,100,1.621,2710,2700,169,170.2,135.9,0

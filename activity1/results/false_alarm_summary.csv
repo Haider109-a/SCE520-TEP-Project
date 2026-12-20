@@ -1,0 +1,6 @@
+detector,far_normal_test,far_pre_onset,far_all_normal,normal_samples,persistent_false_alarm_events,far_normal_test_theoretical_limits
+PCA,0.0194,0.0327,0.0277,7680,0,0.0361
+DPCA,0.0136,0.0208,0.0180,7428,0,0.0669
+CVA,0.0112,0.0138,0.0128,7428,0,0.1297
+CVA-EWMA,0.0153,0.0246,0.0210,7428,8,0.0000
+DAE,0.0160,0.0107,0.0128,7428,0,0.0540

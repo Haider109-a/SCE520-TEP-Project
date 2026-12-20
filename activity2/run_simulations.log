@@ -1,0 +1,77 @@
+﻿102 runs selected, 102 to do, 7 workers
+done ricker__normal__r3                       shutdown=None (583 s)
+done ricker__normal__r1                       shutdown=None (583 s)
+done ricker__IDV01__r3                        shutdown=None (586 s)
+done ricker__IDV01__r1                        shutdown=None (587 s)
+done ricker__IDV02__r1                        shutdown=None (587 s)
+done ricker__IDV01__r2                        shutdown=None (588 s)
+done ricker__normal__r2                       shutdown=None (594 s)
+done ricker__IDV02__r2                        shutdown=None (621 s)
+done ricker__IDV03__r2                        shutdown=None (620 s)
+done ricker__IDV02__r3                        shutdown=None (626 s)
+done ricker__IDV04__r1                        shutdown=None (623 s)
+done ricker__IDV03__r1                        shutdown=None (625 s)
+done ricker__IDV03__r3                        shutdown=None (625 s)
+done ricker__IDV04__r2                        shutdown=None (630 s)
+done ricker__IDV06__r1                        shutdown=45.308055555555555 (559 s)
+done ricker__IDV06__r3                        shutdown=45.614444444444445 (568 s)
+done ricker__IDV06__r2                        shutdown=46.971944444444446 (583 s)
+done ricker__IDV04__r3                        shutdown=None (617 s)
+done ricker__IDV05__r1                        shutdown=None (619 s)
+done ricker__IDV05__r3                        shutdown=None (616 s)
+done ricker__IDV05__r2                        shutdown=None (618 s)
+done ricker__IDV07__r1                        shutdown=None (803 s)
+done ricker__IDV07__r2                        shutdown=None (804 s)
+done ricker__IDV07__r3                        shutdown=None (817 s)
+done ricker__IDV08__r1                        shutdown=None (821 s)
+done ricker__IDV08__r3                        shutdown=None (820 s)
+done ricker__IDV09__r1                        shutdown=None (826 s)
+done ricker__IDV08__r2                        shutdown=None (830 s)
+done ricker__IDV09__r2                        shutdown=None (975 s)
+done ricker__IDV09__r3                        shutdown=None (966 s)
+done ricker__IDV10__r1                        shutdown=None (961 s)
+done ricker__IDV10__r3                        shutdown=None (966 s)
+done ricker__IDV10__r2                        shutdown=None (980 s)
+done ricker__IDV11__r2                        shutdown=None (970 s)
+done ricker__IDV11__r1                        shutdown=None (976 s)
+done ricker__IDV11__r3                        shutdown=None (730 s)
+done ricker__IDV12__r1                        shutdown=None (733 s)
+done ricker__IDV12__r2                        shutdown=None (726 s)
+done ricker__IDV12__r3                        shutdown=None (712 s)
+done ricker__IDV13__r1                        shutdown=None (711 s)
+done ricker__IDV13__r2                        shutdown=None (709 s)
+done ricker__IDV13__r3                        shutdown=None (713 s)
+done ricker__IDV14__r1                        shutdown=None (769 s)
+done ricker__IDV14__r3                        shutdown=None (769 s)
+done ricker__IDV14__r2                        shutdown=None (773 s)
+done ricker__IDV15__r3                        shutdown=None (754 s)
+done ricker__IDV15__r1                        shutdown=None (764 s)
+done ricker__IDV15__r2                        shutdown=None (758 s)
+done ricker__IDV16__r1                        shutdown=None (759 s)
+done ricker__IDV16__r2                        shutdown=None (742 s)
+done ricker__IDV17__r1                        shutdown=None (748 s)
+done ricker__IDV16__r3                        shutdown=None (752 s)
+done ricker__IDV17__r2                        shutdown=None (735 s)
+done ricker__IDV18__r1                        shutdown=None (737 s)
+done ricker__IDV17__r3                        shutdown=None (741 s)
+done ricker__IDV18__r2                        shutdown=None (738 s)
+python.exe : Traceback (most recent call last):
+At line:1 char:359
++ ... 20\Task 2"; & "C:\Users\97338\.venvs\tep520\Scripts\python.exe" src\s ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "C:\Users\97338\OneDrive\Desktop\Project 520\Task 2\src\simulate.py", line 193, in <module>
+    main()
+  File "C:\Users\97338\OneDrive\Desktop\Project 520\Task 2\src\simulate.py", line 183, in main
+    rid, sd, secs = f.result()
+                    ^^^^^^^^^^
+  File "C:\Users\97338\AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\97338\AppData\Local\Programs\Python\Python312\Lib\concurrent\futures\_base.py", line 401, in 
+__get_result
+    raise self._exception
+concurrent.futures.process.BrokenProcessPool: A process in the process pool was terminated abruptly while the future 
+was running or pending.

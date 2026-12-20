@@ -1,0 +1,8 @@
+loop,description,Kc_identified,Ti_identified_min,Kc_simulink,Ti_simulink_min,Ki_identified
+8,production rate -> Fp trim u8,1.709,365.7,3.2,120,
+9,stripper level -> r7,-0.0001957,197.6,-0.0002,200,
+10,separator level (SP = stripper level) -> r6,-0.0009756,206.9,-0.001,200,
+13,%G in product -> Eadj,-0.4244,121.1,-0.4,100,
+14,yA -> r1,0.0001886,96,0.0002,60,
+15,yAC -> r1 + r4,0.0002961,128.9,0.0003,120,
+18,"max reactor pressure -> Fp (integral rate Kc/Ti, per kPa h)",,,,,0.1224

@@ -1,0 +1,1061 @@
+{
+ "builtin__IDV01__r1": {
+  "controller": "builtin",
+  "scenario": "IDV01",
+  "idv": [
+   1
+  ],
+  "setpoint_change": {},
+  "seed": 52026101,
+  "rep": 1,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 989.5
+ },
+ "builtin__IDV04__r1": {
+  "controller": "builtin",
+  "scenario": "IDV04",
+  "idv": [
+   4
+  ],
+  "setpoint_change": {},
+  "seed": 52026101,
+  "rep": 1,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 972.9
+ },
+ "builtin__IDV06__r1": {
+  "controller": "builtin",
+  "scenario": "IDV06",
+  "idv": [
+   6
+  ],
+  "setpoint_change": {},
+  "seed": 52026101,
+  "rep": 1,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": 6.976944444444444,
+  "cpu_s": 126.8
+ },
+ "builtin__IDV08__r1": {
+  "controller": "builtin",
+  "scenario": "IDV08",
+  "idv": [
+   8
+  ],
+  "setpoint_change": {},
+  "seed": 52026101,
+  "rep": 1,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 688.5
+ },
+ "builtin__IDV12+15__r1": {
+  "controller": "builtin",
+  "scenario": "IDV12+15",
+  "idv": [
+   12,
+   15
+  ],
+  "setpoint_change": {},
+  "seed": 52026101,
+  "rep": 1,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 668.5
+ },
+ "builtin__IDV13__r1": {
+  "controller": "builtin",
+  "scenario": "IDV13",
+  "idv": [
+   13
+  ],
+  "setpoint_change": {},
+  "seed": 52026101,
+  "rep": 1,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 684.6
+ },
+ "builtin__normal__r1": {
+  "controller": "builtin",
+  "scenario": "normal",
+  "idv": [],
+  "setpoint_change": {},
+  "seed": 52026101,
+  "rep": 1,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 989.0
+ },
+ "ricker-simulink2002__IDV01__r1": {
+  "controller": "ricker-simulink2002",
+  "scenario": "IDV01",
+  "idv": [
+   1
+  ],
+  "setpoint_change": {},
+  "seed": 52026101,
+  "rep": 1,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 703.3
+ },
+ "ricker-simulink2002__IDV06__r1": {
+  "controller": "ricker-simulink2002",
+  "scenario": "IDV06",
+  "idv": [
+   6
+  ],
+  "setpoint_change": {},
+  "seed": 52026101,
+  "rep": 1,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 681.3
+ },
+ "ricker__IDV01__r1": {
+  "controller": "ricker",
+  "scenario": "IDV01",
+  "idv": [
+   1
+  ],
+  "setpoint_change": {},
+  "seed": 52026101,
+  "rep": 1,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 586.6
+ },
+ "ricker__IDV01__r2": {
+  "controller": "ricker",
+  "scenario": "IDV01",
+  "idv": [
+   1
+  ],
+  "setpoint_change": {},
+  "seed": 52026203,
+  "rep": 2,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 588.0
+ },
+ "ricker__IDV01__r3": {
+  "controller": "ricker",
+  "scenario": "IDV01",
+  "idv": [
+   1
+  ],
+  "setpoint_change": {},
+  "seed": 52026307,
+  "rep": 3,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 586.3
+ },
+ "ricker__IDV02__r1": {
+  "controller": "ricker",
+  "scenario": "IDV02",
+  "idv": [
+   2
+  ],
+  "setpoint_change": {},
+  "seed": 52026101,
+  "rep": 1,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 586.9
+ },
+ "ricker__IDV02__r2": {
+  "controller": "ricker",
+  "scenario": "IDV02",
+  "idv": [
+   2
+  ],
+  "setpoint_change": {},
+  "seed": 52026203,
+  "rep": 2,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 621.3
+ },
+ "ricker__IDV02__r3": {
+  "controller": "ricker",
+  "scenario": "IDV02",
+  "idv": [
+   2
+  ],
+  "setpoint_change": {},
+  "seed": 52026307,
+  "rep": 3,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 625.8
+ },
+ "ricker__IDV03__r1": {
+  "controller": "ricker",
+  "scenario": "IDV03",
+  "idv": [
+   3
+  ],
+  "setpoint_change": {},
+  "seed": 52026101,
+  "rep": 1,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 625.0
+ },
+ "ricker__IDV03__r2": {
+  "controller": "ricker",
+  "scenario": "IDV03",
+  "idv": [
+   3
+  ],
+  "setpoint_change": {},
+  "seed": 52026203,
+  "rep": 2,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 619.9
+ },
+ "ricker__IDV03__r3": {
+  "controller": "ricker",
+  "scenario": "IDV03",
+  "idv": [
+   3
+  ],
+  "setpoint_change": {},
+  "seed": 52026307,
+  "rep": 3,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 624.7
+ },
+ "ricker__IDV04__r1": {
+  "controller": "ricker",
+  "scenario": "IDV04",
+  "idv": [
+   4
+  ],
+  "setpoint_change": {},
+  "seed": 52026101,
+  "rep": 1,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 623.3
+ },
+ "ricker__IDV04__r2": {
+  "controller": "ricker",
+  "scenario": "IDV04",
+  "idv": [
+   4
+  ],
+  "setpoint_change": {},
+  "seed": 52026203,
+  "rep": 2,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 630.1
+ },
+ "ricker__IDV04__r3": {
+  "controller": "ricker",
+  "scenario": "IDV04",
+  "idv": [
+   4
+  ],
+  "setpoint_change": {},
+  "seed": 52026307,
+  "rep": 3,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 616.8
+ },
+ "ricker__IDV05__r1": {
+  "controller": "ricker",
+  "scenario": "IDV05",
+  "idv": [
+   5
+  ],
+  "setpoint_change": {},
+  "seed": 52026101,
+  "rep": 1,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 619.3
+ },
+ "ricker__IDV05__r2": {
+  "controller": "ricker",
+  "scenario": "IDV05",
+  "idv": [
+   5
+  ],
+  "setpoint_change": {},
+  "seed": 52026203,
+  "rep": 2,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 617.9
+ },
+ "ricker__IDV05__r3": {
+  "controller": "ricker",
+  "scenario": "IDV05",
+  "idv": [
+   5
+  ],
+  "setpoint_change": {},
+  "seed": 52026307,
+  "rep": 3,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 615.6
+ },
+ "ricker__IDV06__r1": {
+  "controller": "ricker",
+  "scenario": "IDV06",
+  "idv": [
+   6
+  ],
+  "setpoint_change": {},
+  "seed": 52026101,
+  "rep": 1,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 1031.7
+ },
+ "ricker__IDV06__r2": {
+  "controller": "ricker",
+  "scenario": "IDV06",
+  "idv": [
+   6
+  ],
+  "setpoint_change": {},
+  "seed": 52026203,
+  "rep": 2,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 1034.0
+ },
+ "ricker__IDV06__r3": {
+  "controller": "ricker",
+  "scenario": "IDV06",
+  "idv": [
+   6
+  ],
+  "setpoint_change": {},
+  "seed": 52026307,
+  "rep": 3,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 1074.5
+ },
+ "ricker__IDV07__r1": {
+  "controller": "ricker",
+  "scenario": "IDV07",
+  "idv": [
+   7
+  ],
+  "setpoint_change": {},
+  "seed": 52026101,
+  "rep": 1,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 802.9
+ },
+ "ricker__IDV07__r2": {
+  "controller": "ricker",
+  "scenario": "IDV07",
+  "idv": [
+   7
+  ],
+  "setpoint_change": {},
+  "seed": 52026203,
+  "rep": 2,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 804.1
+ },
+ "ricker__IDV07__r3": {
+  "controller": "ricker",
+  "scenario": "IDV07",
+  "idv": [
+   7
+  ],
+  "setpoint_change": {},
+  "seed": 52026307,
+  "rep": 3,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 816.6
+ },
+ "ricker__IDV08__r1": {
+  "controller": "ricker",
+  "scenario": "IDV08",
+  "idv": [
+   8
+  ],
+  "setpoint_change": {},
+  "seed": 52026101,
+  "rep": 1,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 820.7
+ },
+ "ricker__IDV08__r2": {
+  "controller": "ricker",
+  "scenario": "IDV08",
+  "idv": [
+   8
+  ],
+  "setpoint_change": {},
+  "seed": 52026203,
+  "rep": 2,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 830.3
+ },
+ "ricker__IDV08__r3": {
+  "controller": "ricker",
+  "scenario": "IDV08",
+  "idv": [
+   8
+  ],
+  "setpoint_change": {},
+  "seed": 52026307,
+  "rep": 3,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 820.3
+ },
+ "ricker__IDV09__r1": {
+  "controller": "ricker",
+  "scenario": "IDV09",
+  "idv": [
+   9
+  ],
+  "setpoint_change": {},
+  "seed": 52026101,
+  "rep": 1,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 825.9
+ },
+ "ricker__IDV09__r2": {
+  "controller": "ricker",
+  "scenario": "IDV09",
+  "idv": [
+   9
+  ],
+  "setpoint_change": {},
+  "seed": 52026203,
+  "rep": 2,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 975.0
+ },
+ "ricker__IDV09__r3": {
+  "controller": "ricker",
+  "scenario": "IDV09",
+  "idv": [
+   9
+  ],
+  "setpoint_change": {},
+  "seed": 52026307,
+  "rep": 3,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 966.4
+ },
+ "ricker__IDV10__r1": {
+  "controller": "ricker",
+  "scenario": "IDV10",
+  "idv": [
+   10
+  ],
+  "setpoint_change": {},
+  "seed": 52026101,
+  "rep": 1,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 960.9
+ },
+ "ricker__IDV10__r2": {
+  "controller": "ricker",
+  "scenario": "IDV10",
+  "idv": [
+   10
+  ],
+  "setpoint_change": {},
+  "seed": 52026203,
+  "rep": 2,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 980.1
+ },
+ "ricker__IDV10__r3": {
+  "controller": "ricker",
+  "scenario": "IDV10",
+  "idv": [
+   10
+  ],
+  "setpoint_change": {},
+  "seed": 52026307,
+  "rep": 3,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 965.5
+ },
+ "ricker__IDV11__r1": {
+  "controller": "ricker",
+  "scenario": "IDV11",
+  "idv": [
+   11
+  ],
+  "setpoint_change": {},
+  "seed": 52026101,
+  "rep": 1,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 975.5
+ },
+ "ricker__IDV11__r2": {
+  "controller": "ricker",
+  "scenario": "IDV11",
+  "idv": [
+   11
+  ],
+  "setpoint_change": {},
+  "seed": 52026203,
+  "rep": 2,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 969.6
+ },
+ "ricker__IDV11__r3": {
+  "controller": "ricker",
+  "scenario": "IDV11",
+  "idv": [
+   11
+  ],
+  "setpoint_change": {},
+  "seed": 52026307,
+  "rep": 3,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 729.6
+ },
+ "ricker__IDV12+15__r1": {
+  "controller": "ricker",
+  "scenario": "IDV12+15",
+  "idv": [
+   12,
+   15
+  ],
+  "setpoint_change": {},
+  "seed": 52026101,
+  "rep": 1,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 1059.5
+ },
+ "ricker__IDV12__r1": {
+  "controller": "ricker",
+  "scenario": "IDV12",
+  "idv": [
+   12
+  ],
+  "setpoint_change": {},
+  "seed": 52026101,
+  "rep": 1,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 733.0
+ },
+ "ricker__IDV12__r2": {
+  "controller": "ricker",
+  "scenario": "IDV12",
+  "idv": [
+   12
+  ],
+  "setpoint_change": {},
+  "seed": 52026203,
+  "rep": 2,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 725.8
+ },
+ "ricker__IDV12__r3": {
+  "controller": "ricker",
+  "scenario": "IDV12",
+  "idv": [
+   12
+  ],
+  "setpoint_change": {},
+  "seed": 52026307,
+  "rep": 3,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 712.0
+ },
+ "ricker__IDV13__r1": {
+  "controller": "ricker",
+  "scenario": "IDV13",
+  "idv": [
+   13
+  ],
+  "setpoint_change": {},
+  "seed": 52026101,
+  "rep": 1,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 710.8
+ },
+ "ricker__IDV13__r2": {
+  "controller": "ricker",
+  "scenario": "IDV13",
+  "idv": [
+   13
+  ],
+  "setpoint_change": {},
+  "seed": 52026203,
+  "rep": 2,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 708.8
+ },
+ "ricker__IDV13__r3": {
+  "controller": "ricker",
+  "scenario": "IDV13",
+  "idv": [
+   13
+  ],
+  "setpoint_change": {},
+  "seed": 52026307,
+  "rep": 3,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 712.7
+ },
+ "ricker__IDV14__r1": {
+  "controller": "ricker",
+  "scenario": "IDV14",
+  "idv": [
+   14
+  ],
+  "setpoint_change": {},
+  "seed": 52026101,
+  "rep": 1,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 768.6
+ },
+ "ricker__IDV14__r2": {
+  "controller": "ricker",
+  "scenario": "IDV14",
+  "idv": [
+   14
+  ],
+  "setpoint_change": {},
+  "seed": 52026203,
+  "rep": 2,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 772.6
+ },
+ "ricker__IDV14__r3": {
+  "controller": "ricker",
+  "scenario": "IDV14",
+  "idv": [
+   14
+  ],
+  "setpoint_change": {},
+  "seed": 52026307,
+  "rep": 3,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 768.6
+ },
+ "ricker__IDV15__r1": {
+  "controller": "ricker",
+  "scenario": "IDV15",
+  "idv": [
+   15
+  ],
+  "setpoint_change": {},
+  "seed": 52026101,
+  "rep": 1,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 763.6
+ },
+ "ricker__IDV15__r2": {
+  "controller": "ricker",
+  "scenario": "IDV15",
+  "idv": [
+   15
+  ],
+  "setpoint_change": {},
+  "seed": 52026203,
+  "rep": 2,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 758.1
+ },
+ "ricker__IDV15__r3": {
+  "controller": "ricker",
+  "scenario": "IDV15",
+  "idv": [
+   15
+  ],
+  "setpoint_change": {},
+  "seed": 52026307,
+  "rep": 3,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 753.8
+ },
+ "ricker__IDV16__r1": {
+  "controller": "ricker",
+  "scenario": "IDV16",
+  "idv": [
+   16
+  ],
+  "setpoint_change": {},
+  "seed": 52026101,
+  "rep": 1,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 759.0
+ },
+ "ricker__IDV16__r2": {
+  "controller": "ricker",
+  "scenario": "IDV16",
+  "idv": [
+   16
+  ],
+  "setpoint_change": {},
+  "seed": 52026203,
+  "rep": 2,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 742.0
+ },
+ "ricker__IDV16__r3": {
+  "controller": "ricker",
+  "scenario": "IDV16",
+  "idv": [
+   16
+  ],
+  "setpoint_change": {},
+  "seed": 52026307,
+  "rep": 3,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 752.4
+ },
+ "ricker__IDV17__r1": {
+  "controller": "ricker",
+  "scenario": "IDV17",
+  "idv": [
+   17
+  ],
+  "setpoint_change": {},
+  "seed": 52026101,
+  "rep": 1,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 747.7
+ },
+ "ricker__IDV17__r2": {
+  "controller": "ricker",
+  "scenario": "IDV17",
+  "idv": [
+   17
+  ],
+  "setpoint_change": {},
+  "seed": 52026203,
+  "rep": 2,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 735.5
+ },
+ "ricker__IDV17__r3": {
+  "controller": "ricker",
+  "scenario": "IDV17",
+  "idv": [
+   17
+  ],
+  "setpoint_change": {},
+  "seed": 52026307,
+  "rep": 3,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 741.2
+ },
+ "ricker__IDV18__r1": {
+  "controller": "ricker",
+  "scenario": "IDV18",
+  "idv": [
+   18
+  ],
+  "setpoint_change": {},
+  "seed": 52026101,
+  "rep": 1,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 736.7
+ },
+ "ricker__IDV18__r2": {
+  "controller": "ricker",
+  "scenario": "IDV18",
+  "idv": [
+   18
+  ],
+  "setpoint_change": {},
+  "seed": 52026203,
+  "rep": 2,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 737.9
+ },
+ "ricker__IDV19__r1": {
+  "controller": "ricker",
+  "scenario": "IDV19",
+  "idv": [
+   19
+  ],
+  "setpoint_change": {},
+  "seed": 52026101,
+  "rep": 1,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 1072.2
+ },
+ "ricker__IDV20__r1": {
+  "controller": "ricker",
+  "scenario": "IDV20",
+  "idv": [
+   20
+  ],
+  "setpoint_change": {},
+  "seed": 52026101,
+  "rep": 1,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 1082.7
+ },
+ "ricker__SP_mix_50G-40G__r1": {
+  "controller": "ricker",
+  "scenario": "SP_mix_50G-40G",
+  "idv": [],
+  "setpoint_change": {
+   "pct_G": 43.86953846153846
+  },
+  "seed": 52026101,
+  "rep": 1,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 676.9
+ },
+ "ricker__SP_pressure-60kPa__r1": {
+  "controller": "ricker",
+  "scenario": "SP_pressure-60kPa",
+  "idv": [],
+  "setpoint_change": {
+   "pressure": 2645.0
+  },
+  "seed": 52026101,
+  "rep": 1,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 689.2
+ },
+ "ricker__SP_production-15pct__r1": {
+  "controller": "ricker",
+  "scenario": "SP_production-15pct",
+  "idv": [],
+  "setpoint_change": {
+   "production": 19.50665
+  },
+  "seed": 52026101,
+  "rep": 1,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 703.2
+ },
+ "ricker__normal__r1": {
+  "controller": "ricker",
+  "scenario": "normal",
+  "idv": [],
+  "setpoint_change": {},
+  "seed": 52026101,
+  "rep": 1,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 583.4
+ },
+ "ricker__normal__r2": {
+  "controller": "ricker",
+  "scenario": "normal",
+  "idv": [],
+  "setpoint_change": {},
+  "seed": 52026203,
+  "rep": 2,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 593.7
+ },
+ "ricker__normal__r3": {
+  "controller": "ricker",
+  "scenario": "normal",
+  "idv": [],
+  "setpoint_change": {},
+  "seed": 52026307,
+  "rep": 3,
+  "onset_h": 1.0,
+  "duration_h": 50.0,
+  "log_interval_h": 0.05,
+  "shutdown_h": null,
+  "cpu_s": 582.6
+ }
+}

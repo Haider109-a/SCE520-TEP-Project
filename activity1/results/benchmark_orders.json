@@ -1,0 +1,29 @@
+{
+  "PCA": {
+    "lags": 1,
+    "inputs": 52,
+    "components": 12,
+    "variance_explained": 0.5662968774464165
+  },
+  "DPCA": {
+    "lags": 2,
+    "inputs": 104,
+    "components": 25,
+    "variance_explained": 0.6816970546810672
+  },
+  "CVA": {
+    "lags": 2,
+    "past_dim": 104,
+    "states": 25,
+    "residual_dim": 79,
+    "ridge": 0.001,
+    "top_canonical_correlations": [
+      0.999,
+      0.999,
+      0.998,
+      0.998,
+      0.998
+    ]
+  },
+  "AICc_lag": 2
+}

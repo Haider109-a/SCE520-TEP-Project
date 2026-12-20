@@ -1,0 +1,6 @@
+numpy>=1.26
+pandas>=2.0
+matplotlib>=3.8
+python-docx>=1.1
+# TEP simulator used in the course Colab activity:
+#   pip install git+https://github.com/jkitchin/tennessee-eastman-profbraatz
